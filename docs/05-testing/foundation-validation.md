@@ -61,9 +61,9 @@ git check-ignore -q services/api/.env
 2026-12-15 UTC에 로컬에서 다음을 확인했습니다.
 
 - Ruby frontmatter 검사: `frontmatter OK: 8 files`.
-- Python 상대 링크 검사: `local links OK: 41`. 외부 URL과 anchor는 검사하지 않았습니다.
-- 구조 점검: `docs/00`~`09` 디렉터리 10개와 M0 PNG 4개를 확인했습니다.
-- `file` 명령: 네 파일 모두 PNG로 식별되었습니다. 화면도 캡처 결과에서 확인했습니다.
+- Python 상대 링크 검사: 초기 `local links OK: 41`, 게시 후 증거 추가 재검사 `local links OK: 43`. 외부 URL과 anchor는 검사하지 않았습니다.
+- 초기 구조 점검: `docs/00`~`09` 디렉터리 10개와 M0 PNG 4개를 확인했습니다. 첫 게시 후 PNG 1개를 추가했습니다.
+- `file` 명령: 초기 네 파일과 게시 후 추가된 파일이 각각 PNG로 식별되었습니다. 화면도 캡처 결과에서 확인했습니다.
 - 스테이징된 변경에 대한 `git diff --cached --check`: 오류 없이 종료했습니다.
 - `.gitignore`: root와 하위 디렉터리의 환경 변수 파일은 제외되고 `.env.example`은 제외되지 않음을 확인했습니다. 제외 규칙만으로 비밀정보 유출을 막을 수는 없습니다.
 - 문서 대상 간이 패턴 검색: 대표적인 자격증명 형식과 일치하는 항목은 없었습니다. 이 검색은 모든 비밀정보를 탐지하지 못합니다.

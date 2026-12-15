@@ -29,6 +29,12 @@ gh api 'repos/hahaysh/aitalkbang/milestones?state=all'
 3. 저장소 지침, 네 agent와 네 prompt를 작성하고 `docs/00`~`09`에 개요·설계·개발·검증·배포 계획·실습·증거·참고 자료를 마련했습니다.
 4. 실제 공개 GitHub 화면과 로컬 아키텍처 원문을 Playwright로 캡처했습니다. 각 화면에서 공개 정보를 확인했으며 API key나 token을 넣지 않았습니다.
 5. 실제 검증 방법과 결과는 [M0 검증 기록](../05-testing/foundation-validation.md)에 기록했습니다.
+6. 기반 문서 첫 commit `79c2441`을 공식 저장소의 `main`에 게시하고 로컬과 원격의 commit ID가 같은지 확인했습니다. 첫 게시 이후 화면을 추가 캡처했습니다. 게시 명령은 적절한 권한과 승인이 있을 때만 다음과 같이 실행할 수 있습니다.
+
+   ```bash
+   git -c credential.helper= -c credential.helper='!gh auth git-credential' push -u origin main
+   git ls-remote origin refs/heads/main
+   ```
 
 ## 화면 증거
 
@@ -38,6 +44,7 @@ gh api 'repos/hahaysh/aitalkbang/milestones?state=all'
 | 18:05:59 | [생성 당시 이슈](../08-evidence/screenshots/m0-02-foundation-issue.png) |
 | 18:06:36 | [생성 당시 milestone](../08-evidence/screenshots/m0-03-foundation-milestone.png) |
 | 18:16:13 | [로컬 아키텍처 Markdown 원문](../08-evidence/screenshots/m0-04-architecture-document.png) |
+| 18:19:51 | [첫 게시 후 GitHub 저장소](../08-evidence/screenshots/m0-05-published-foundation.png) |
 
 증거는 캡처 시점의 화면입니다. 네 번째는 설계 문서 원문이며 실행 결과가 아닙니다. [증거 수집 절차](../08-evidence/README.md)에 목적과 한계를 기재했습니다.
 
@@ -57,4 +64,4 @@ gh api 'repos/hahaysh/aitalkbang/milestones?state=all'
 
 ## 남은 작업
 
-사람이 문서와 네 화면을 검토한 뒤 이슈 및 milestone 완료 여부를 결정합니다. VS Code에서 agent·prompt 동작, 앱 및 provider 연동, 자동 CI, 비용 제한, 데이터 저장 및 Azure 배포는 모두 미검증 또는 미구현입니다. 다음 단계에서 버전과 의존성 설치 전 필요한 승인을 확인합니다.
+사람이 문서와 다섯 화면을 검토한 뒤 이슈 및 milestone 완료 여부를 결정합니다. VS Code에서 agent·prompt 동작, 앱 및 provider 연동, 자동 CI, 비용 제한, 데이터 저장 및 Azure 배포는 모두 미검증 또는 미구현입니다. 다음 단계에서 버전과 의존성 설치 전 필요한 승인을 확인합니다.

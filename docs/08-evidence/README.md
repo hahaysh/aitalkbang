@@ -25,5 +25,6 @@
 | [m0-02-foundation-issue.png](screenshots/m0-02-foundation-issue.png) | 생성 당시 기반 구축 이슈와 완료 기준 |
 | [m0-03-foundation-milestone.png](screenshots/m0-03-foundation-milestone.png) | 생성 당시 M0와 연결된 이슈 |
 | [m0-04-architecture-document.png](screenshots/m0-04-architecture-document.png) | 로컬 아키텍처 Markdown 원문 |
+| [m0-05-published-foundation.png](screenshots/m0-05-published-foundation.png) | 첫 게시 후 원격 저장소와 README |
 
 두 번째 화면은 이후 이슈 범위를 갱신하기 전 모습입니다. 네 번째 화면은 Markdown 원문이며 실제 실행된 시스템이나 렌더링된 아키텍처 다이어그램이 아닙니다. 이 화면들은 앱, VS Code, 테스트 또는 Azure 배포가 동작한다는 증거가 아닙니다. 해당 활동을 실제로 수행할 때 별도 수집합니다.
