@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────────
+# wagl-slack-bot 로컬 개발용 환경변수 예시 (플레이스홀더만!)
+#
+# 사용법:
+#   cp .dev.vars.example .dev.vars
+#   → .dev.vars 에 실제 값을 채운 뒤 `npm run dev` (wrangler dev)
+#
+# ⚠️ `.dev.vars` 는 .gitignore 로 커밋이 차단되어 있습니다.
+#    실제 값이 담긴 파일을 절대 커밋·공유하지 마세요.
+#
+# 운영(Cloudflare Workers)에서는 아래 [secret] 4종을
+#   npx wrangler secret put <이름>
+# 으로 넣습니다. [비밀 아님] 2종은 wrangler.toml [vars] 의 기본값을 씁니다.
+# ─────────────────────────────────────────────────────────────
+
+# [secret] Slack Bot User OAuth Token (xoxb-...)
+# Slack 앱 → Install App → Bot User OAuth Token
+SLACK_BOT_TOKEN=xoxb-your-bot-token-here
+
+# [secret] Slack App Signing Secret
+# Slack 앱 → Basic Information → App Credentials → Signing Secret
+SLACK_SIGNING_SECRET=your-slack-signing-secret-here
+
+# [secret] Azure OpenAI 리소스 엔드포인트
+# 예: https://your-resource-name.openai.azure.com  (끝에 /openai 는 붙이지 않습니다)
+AZURE_OPENAI_ENDPOINT=https://your-resource-name.openai.azure.com
+
+# [비밀 아님] Azure OpenAI 모델 배포(Deployment) 이름 — 모델 이름이 아닌 "배포 이름"
+# 운영 기본값은 wrangler.toml [vars] 에 있습니다.
+AZURE_OPENAI_DEPLOYMENT=your-deployment-name
+
+# [비밀 아님] Azure OpenAI API 버전 (리소스에서 지원하는 버전)
+# 운영 기본값은 wrangler.toml [vars] 에 있습니다.
+AZURE_OPENAI_API_VERSION=2024-10-21
+
+# [secret] Azure OpenAI API Key
+# Azure Portal → 리소스 → Keys and Endpoint → KEY 1
+AZURE_OPENAI_API_KEY=your-azure-openai-api-key-here
