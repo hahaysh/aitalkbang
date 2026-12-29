@@ -1,4 +1,4 @@
-# wagl-slack-bot — 와글이 Slack 봇
+# wagl-slack-bot — picklebot (@picklebot) Slack 봇
 
 Slack에서 봇을 **멘션**하거나 **DM**을 보내면 **Azure OpenAI**가 한국어로 답하는 AI 어시스턴트를
 **Cloudflare Workers**에서 돌리는 Slack 봇입니다.
@@ -15,7 +15,7 @@ Slack에서 봇을 **멘션**하거나 **DM**을 보내면 **Azure OpenAI**가 �
 > - `hahaysh/aitalkbang`은 **공개(public)** 저장소입니다. 실제 토큰·키·시크릿 값은 절대 커밋하지 마세요.
 > - 이 폴더의 `.gitignore`가 `.dev.vars`, `.env*`, `.wrangler/`, `dist/`, `node_modules/`를 막고, `.dev.vars.example`에는 **플레이스홀더만** 들어 있습니다.
 > - 운영 비밀값은 Cloudflare의 `wrangler secret put`(암호화 저장)으로만 넣습니다. 코드·`wrangler.toml`·Git 기록 어디에도 남지 않습니다.
-> - 이 폴더는 아직 원격에 push하지 않은 **로컬 초안**입니다. 대표님 확인·승인 후 push합니다.
+> - 이 폴더는 `hahaysh/aitalkbang` 저장소의 **`forslack/`** 폴더에 반영되어 **push 완료**된 상태입니다(2026-12-30). Cloudflare Workers 실제 배포·Slack 앱 등록은 아직입니다.
 > - 별도 `hahaysh/wagl-slack-bot` 저장소를 새로 만들지 않고, `hahaysh/aitalkbang` → `forslack/` 폴더에 모읍니다.
 
 ---
@@ -71,7 +71,7 @@ Slack (Events API)
 ```
 
 - `GET /health` → `{"ok":true,"service":"wagl-slack-bot","version":"0.1.0","configured":true}` (설정 완료 여부만 노출)
-- 봇 표시 이름: 앱 이름 `와글봇 (WaglBot)`, 멘션 핸들 `@waglbot` (`features.bot_user.display_name = "waglbot"`). 원하면 Manifest에서 바꿀 수 있습니다.
+- 봇 표시 이름: 앱 이름 `picklebot`, 멘션 핸들 `@picklebot` (`display_information.name = "picklebot"`, `features.bot_user.display_name = "picklebot"`). 워커 이름 `wagl-slack-bot`·폴더명 `forslack`·`request_url`은 배포 주소라 그대로 유지합니다.
 - 대화 맥락: 같은 스레드 안에서 이어집니다(최근 12개 메시지를 Azure에 함께 전달). 새 스레드/새 DM 첫 메시지는 새 대화로 시작합니다.
 - 답장은 항상 **원본 메시지의 스레드**(`thread_ts || ts`)에 달립니다. 채널의 다른 사람 메시지에는 반응하지 않습니다.
 
@@ -134,7 +134,7 @@ npm run deploy                      # wrangler deploy
 
 1. <https://api.slack.com/apps> → **Create New App** → **From an app manifest** → 워크스페이스 선택.
 2. `slack-app-manifest.json`을 열어 `request_url`의 `<YOUR-SUBDOMAIN>`을 2단계에서 받은 서브도메인으로 바꾸고, **JSON 전체를 그대로 붙여넣기** → Next → **Create**.
-   - 앱 이름: `와글봇 (WaglBot)`, 멘션 핸들: `@waglbot`
+   - 앱 이름: `picklebot`, 멘션 핸들: `@picklebot`
    - 이벤트 구독: `app_mention`, `message.im`
    - Bot scopes: `app_mentions:read`, `channels:history`, `im:history`, `im:read`, `im:write`, `chat:write`
    - Manifest로 만든 앱의 `request_url`은 **아직 검증되지 않은 상태**입니다. 4단계에서 직접 Verify 합니다.
@@ -165,9 +165,9 @@ npx wrangler secret put AZURE_OPENAI_API_KEY    # Azure OpenAI KEY 1
 
 ### 5단계 — 초대·테스트·운영
 
-- **채널**: 봇을 초대 `/invite @waglbot` → `@waglbot 와글넷 이번 주 할 일 정리해 줘` → 원본 메시지 **스레드**에 답장이 달립니다.
-- **DM**: Slack 앱 목록에서 `와글봇` 검색 → 메시지 보내기 → 원본 메시지 스레드에 답장이 달립니다.
-- **스레드 맥락**: 같은 스레드에서 다시 `@waglbot`을 부르거나 DM 스레드에서 이어서 말하면 최근 12개 메시지를 맥락으로 답합니다.
+- **채널**: 봇을 초대 `/invite @picklebot` → `@picklebot 와글넷 이번 주 할 일 정리해 줘` → 원본 메시지 **스레드**에 답장이 달립니다.
+- **DM**: Slack 앱 목록에서 `picklebot` 검색 → 메시지 보내기 → 원본 메시지 스레드에 답장이 달립니다.
+- **스레드 맥락**: 같은 스레드에서 다시 `@picklebot`을 부르거나 DM 스레드에서 이어서 말하면 최근 12개 메시지를 맥락으로 답합니다.
 - **로그**: `npm run tail` (`wrangler tail wagl-slack-bot`) — 요청 오류 코드·상태만 보이고 비밀값은 찍히지 않습니다.
 - **비밀값 교체**: `npx wrangler secret put <이름>` 을 다시 실행하면 즉시 반영됩니다.
 - **업데이트 배포**: 코드를 고친 뒤 `npm run check` → `npm run deploy`.
@@ -188,7 +188,7 @@ npx wrangler secret put AZURE_OPENAI_API_KEY    # Azure OpenAI KEY 1
 | `AI_TIMEOUT_MS` | – | `[vars]` | Azure 요청 타임아웃 ms (기본 `25000`, 최대 `30000`) |
 | `AI_TEMPERATURE` | – | `[vars]` 또는 생략 | 0~2. 비워 두면 요청에 보내지 않음(추론 모델 호환) |
 | `AI_TOKEN_PARAM` | – | `[vars]` 또는 생략 | `max_completion_tokens`(기본) / `max_tokens` |
-| `SYSTEM_PROMPT` | – | secret 또는 vars | 기본 와글봇 시스템 프롬프트 덮어쓰기 |
+| `SYSTEM_PROMPT` | – | secret 또는 vars | 기본 picklebot 시스템 프롬프트 덮어쓰기 |
 
 로컬 `wrangler dev`에서는 `.dev.vars.example`을 `.dev.vars`로 복사해 위 6개 필수값을 채우면 그대로 동작합니다. (`.dev.vars`는 커밋되지 않습니다.)
 
@@ -236,7 +236,7 @@ npx wrangler secret put AZURE_OPENAI_API_KEY    # Azure OpenAI KEY 1
 2. `npm run tail`에 요청이 찍히는가?
    - 아무것도 안 찍힘 → Slack Event Subscriptions의 Request URL이 Verify(초록 체크) 상태인지, 이벤트 구독이 켜져 있는지(Reinstall 포함)
    - `invalid_signature` → Signing Secret 재확인
-   - `chat.postMessage failed ... error=not_in_channel` → 채널에 봇 초대(`/invite @waglbot`)
+   - `chat.postMessage failed ... error=not_in_channel` → 채널에 봇 초대(`/invite @picklebot`)
    - `chat.postMessage failed ... error=missing_scope` → Manifest의 스코프 확인 후 Reinstall
    - `ai reply failed: azure_http_401` → API Key 오류 / `azure_http_404` → **배포 이름**·엔드포인트 오류 / `azure_http_429` → 할당량(TPM) 초과(잠시 뒤 재시도 또는 배포 할당량 조정)
 
@@ -261,14 +261,14 @@ npx wrangler secret put AZURE_OPENAI_API_KEY    # Azure OpenAI KEY 1
 - **왜 의존성 0개인가?** 서명 검증은 Web Crypto, HTTP는 Fetch API로 충분하며, 공급망·번들 크기·취약점 표면을 줄입니다.
 - **확장 아이디어(후속)**: `/wagl` 슬래시 명령, 와글넷 일일 보고 채널 알림, 사용량 로그(KV/D1), 파일 첨부 요약, 요청별 비용 기록.
 
-## 8. 검증 상태 (2026-12-30, 로컬 초안)
+## 8. 검증 상태 (2026-12-30)
 
-실제 배포·push 없이 로컬에서 확인한 결과입니다.
+`hahaysh/aitalkbang` → `forslack/`에 push 완료했고, Cloudflare Workers 실제 배포 전까지 로컬에서 확인한 결과입니다.
 
 | 항목 | 도구/버전 | 결과 |
 | --- | --- | --- |
 | 타입 체크 | TypeScript 5.9.3, `@cloudflare/workers-types` 5.20261225.1, `tsc --noEmit` | ✅ 오류 0 |
-| 번들·설정 검증 | Wrangler 4.177.0, `wrangler deploy --dry-run` | ✅ 통과 (업로드 24.54 KiB / gzip 7.21 KiB) |
+| 번들·설정 검증 | Wrangler 4.177.0, `wrangler deploy --dry-run` | ✅ 통과 (업로드 24.52 KiB / gzip 7.21 KiB) |
 | 실제 Workers 런타임 | `wrangler dev`(workerd)에서 `/health`, 서명 검증 challenge(200), 잘못된 서명(401) | ✅ 통과 |
 | 동작 스모크 테스트 | Node 22.24.0 + 모의 fetch로 21개 시나리오(즉시 200·waitUntil, 리플레이 401, 재시도 무시, 무한루프 차단, `max_completion_tokens`→`max_tokens` 자동 재시도, 타임아웃·429·500 안전 문구, 스레드 맥락, 청크 분할, 비밀값 비노출) | ✅ 21/21 통과 |
 | Slack Manifest 스키마 | Slack 공식 manifest schema v1 | ✅ 유효 |
@@ -279,3 +279,4 @@ npx wrangler secret put AZURE_OPENAI_API_KEY    # Azure OpenAI KEY 1
 ## 9. 변경 이력
 
 - **2026-12-30 v0.1.0** — 초기 골격 생성(로컬만). Slack Events API 서명 검증·challenge·재시도 무시·무한루프 방지·`waitUntil` 비동기 답장·Azure OpenAI Chat Completions(자동 파라미터 재시도·25초 타임아웃)·스레드 맥락·Manifest·5단계 README.
+- **2026-12-30 (이름 변경)** — Slack 봇 표시 이름을 **`@picklebot`**으로 확정 반영: Manifest `display_information.name`·`features.bot_user.display_name` = `picklebot`, README·시스템 프롬프트 자기소개를 `picklebot`으로 변경. 워커 이름 `wagl-slack-bot`·폴더 `forslack/`·`request_url`은 유지.

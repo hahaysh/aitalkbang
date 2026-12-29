@@ -1,5 +1,5 @@
 /**
- * wagl-slack-bot — 와글넷(WaglNet) Slack 봇
+ * wagl-slack-bot — 와글넷(WaglNet) Slack 봇 (@picklebot)
  * Slack Events API + Cloudflare Workers + Azure OpenAI (Chat Completions)
  *
  * - 런타임 의존성 0개: Web Crypto, Fetch API, Workers 전역 API만 사용합니다.
@@ -73,7 +73,7 @@ const PROCESSED_EVENT_MAX = 500;
 const LOG_TEXT_MAX_CHARS = 300;
 
 const DEFAULT_SYSTEM_PROMPT = [
-  "당신은 '와글봇(WaglBot)'입니다. 와글넷(WaglNet)의 Slack 워크스페이스에서 팀원을 돕는 한국어 AI 어시스턴트입니다.",
+  "당신은 'picklebot'입니다. 와글넷(WaglNet)의 Slack 워크스페이스에서 팀원을 돕는 한국어 AI 어시스턴트입니다.",
   "",
   "답변 원칙:",
   "- 항상 한국어로, 간결하고 명확하게 답합니다. 인사말·군더더기·과한 사과는 최소화합니다.",

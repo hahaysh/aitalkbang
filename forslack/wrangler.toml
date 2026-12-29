@@ -9,6 +9,7 @@
 #    · 로컬: .dev.vars (예시는 .dev.vars.example)
 # 아래 [vars] 에는 비밀이 아닌 기본값만 둡니다.
 
+# 워커(배포) 이름은 그대로 wagl-slack-bot — Slack 봇 표시 이름은 @picklebot (slack-app-manifest.json)
 name = "wagl-slack-bot"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"

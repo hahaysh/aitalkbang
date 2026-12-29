@@ -1,12 +1,12 @@
 {
   "display_information": {
-    "name": "와글봇 (WaglBot)",
+    "name": "picklebot",
     "description": "와글넷(WaglNet) Slack 워크스페이스에서 멘션과 DM에 답하는 한국어 AI 어시스턴트",
     "background_color": "#1f3a5f"
   },
   "features": {
     "bot_user": {
-      "display_name": "waglbot",
+      "display_name": "picklebot",
       "always_online": true
     },
     "app_home": {
