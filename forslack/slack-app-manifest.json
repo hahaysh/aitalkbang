@@ -29,7 +29,7 @@
   },
   "settings": {
     "event_subscriptions": {
-      "request_url": "https://wagl-slack-bot.<YOUR-SUBDOMAIN>.workers.dev/slack/events",
+      "request_url": "https://wagl-slack-bot.hahaysh.workers.dev/slack/events",
       "bot_events": [
         "app_mention",
         "message.im"

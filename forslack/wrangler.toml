@@ -23,7 +23,7 @@ enabled = true
 # Azure OpenAI API 버전 (리소스에서 지원하는 버전으로 바꿔도 됩니다)
 AZURE_OPENAI_API_VERSION = "2024-10-21"
 # Azure OpenAI 배포(Deployment) 이름 — Azure Portal 의 "배포 이름"으로 바꾸세요
-AZURE_OPENAI_DEPLOYMENT = "gpt-4o-mini"
+AZURE_OPENAI_DEPLOYMENT = "model-router"
 # 답변 최대 토큰 수 (추론 모델이면 더 크게, 예: 4096)
 AI_MAX_TOKENS = "1024"
 # Azure 요청 타임아웃(ms). 최대 30000

@@ -15,7 +15,7 @@ Slack에서 봇을 **멘션**하거나 **DM**을 보내면 **Azure OpenAI**가 �
 > - `hahaysh/aitalkbang`은 **공개(public)** 저장소입니다. 실제 토큰·키·시크릿 값은 절대 커밋하지 마세요.
 > - 이 폴더의 `.gitignore`가 `.dev.vars`, `.env*`, `.wrangler/`, `dist/`, `node_modules/`를 막고, `.dev.vars.example`에는 **플레이스홀더만** 들어 있습니다.
 > - 운영 비밀값은 Cloudflare의 `wrangler secret put`(암호화 저장)으로만 넣습니다. 코드·`wrangler.toml`·Git 기록 어디에도 남지 않습니다.
-> - 이 폴더는 `hahaysh/aitalkbang` 저장소의 **`forslack/`** 폴더에 반영되어 **push 완료**된 상태입니다(2026-12-30). Cloudflare Workers 실제 배포·Slack 앱 등록은 아직입니다.
+> - 이 폴더는 `hahaysh/aitalkbang` 저장소의 **`forslack/`** 폴더에 반영되어 **push 완료**된 상태입니다(2026-12-30). 2026-12-30 새벽 Cloudflare Workers 실제 배포(`https://wagl-slack-bot.hahaysh.workers.dev`)와 Slack 앱 `@picklebot` 생성·설치·Request URL Verified까지 완료했습니다(8장 참고).
 > - 별도 `hahaysh/wagl-slack-bot` 저장소를 새로 만들지 않고, `hahaysh/aitalkbang` → `forslack/` 폴더에 모읍니다.
 
 ---
@@ -124,16 +124,16 @@ npx wrangler login                  # 브라우저로 Cloudflare 로그인
 npm run deploy                      # wrangler deploy
 ```
 
-- 배포 출력에 나오는 URL을 기록합니다: `https://wagl-slack-bot.<YOUR-SUBDOMAIN>.workers.dev`
-  - `<YOUR-SUBDOMAIN>`은 Cloudflare 대시보드 → **Workers & Pages → Your subdomain**에서 확인합니다.
-- 헬스체크: `curl https://wagl-slack-bot.<YOUR-SUBDOMAIN>.workers.dev/health`
+- 배포 출력에 나오는 URL을 기록합니다: `https://wagl-slack-bot.hahaysh.workers.dev`
+  - 이 계정의 workers.dev 서브도메인은 `hahaysh`입니다(Cloudflare 대시보드 → **Workers & Pages → Your subdomain**에서도 확인).
+- 헬스체크: `curl https://wagl-slack-bot.hahaysh.workers.dev/health`
   - `{"ok":true,"service":"wagl-slack-bot","version":"0.1.0","configured":false}` — 아직 비밀값을 넣기 전이라 `configured:false`가 정상입니다.
 - (선택) 로컬 실행: `.dev.vars.example`을 `.dev.vars`로 복사해 실제 값을 채우고 `npm run dev`.
 
 ### 3단계 — Slack 앱 만들기 (Manifest 붙여넣기)
 
 1. <https://api.slack.com/apps> → **Create New App** → **From an app manifest** → 워크스페이스 선택.
-2. `slack-app-manifest.json`을 열어 `request_url`의 `<YOUR-SUBDOMAIN>`을 2단계에서 받은 서브도메인으로 바꾸고, **JSON 전체를 그대로 붙여넣기** → Next → **Create**.
+2. `slack-app-manifest.json`은 이미 실제 배포 주소(`https://wagl-slack-bot.hahaysh.workers.dev/slack/events`)로 갱신되어 있습니다. **JSON 전체를 그대로 붙여넣기** → Next → **Create**.
    - 앱 이름: `picklebot`, 멘션 핸들: `@picklebot`
    - 이벤트 구독: `app_mention`, `message.im`
    - Bot scopes: `app_mentions:read`, `channels:history`, `im:history`, `im:read`, `im:write`, `chat:write`
@@ -156,9 +156,9 @@ npx wrangler secret put AZURE_OPENAI_API_KEY    # Azure OpenAI KEY 1
 ```
 
 - 운영에서는 이 4개만 secret으로 넣습니다. `AZURE_OPENAI_DEPLOYMENT`·`AZURE_OPENAI_API_VERSION`은 비밀이 아니므로 `wrangler.toml [vars]`에 둡니다. **같은 이름을 secret과 `[vars]`에 동시에 넣지 마세요.**
-- 등록 후 확인: `curl https://wagl-slack-bot.<YOUR-SUBDOMAIN>.workers.dev/health` → `"configured":true`
+- 등록 후 확인: `curl https://wagl-slack-bot.hahaysh.workers.dev/health` → `"configured":true`
 - 이제 Slack 앱 설정 → **App Manifest**(또는 **Event Subscriptions**)에서 Request URL
-  `https://wagl-slack-bot.<YOUR-SUBDOMAIN>.workers.dev/slack/events` 옆의 **Verify**를 누릅니다.
+  `https://wagl-slack-bot.hahaysh.workers.dev/slack/events` 옆의 **Verify**를 누릅니다.
   - Slack이 `url_verification` challenge를 보내고, Worker가 서명을 검증한 뒤 challenge를 그대로 돌려주면 **Verified** 초록 체크가 뜹니다.
   - 계속 실패하면: `configured:true`인지, `request_url`의 주소 오타, `SLACK_SIGNING_SECRET` 값 오타를 확인하세요.
 - 스코프·이벤트 구독을 바꾼 뒤에는 Slack의 **Install App → Reinstall**로 워크스페이스에 다시 설치해야 반영됩니다.
@@ -232,7 +232,7 @@ npx wrangler secret put AZURE_OPENAI_API_KEY    # Azure OpenAI KEY 1
 
 ### 봇이 아무 답도 하지 않음
 
-1. `curl https://wagl-slack-bot.<YOUR-SUBDOMAIN>.workers.dev/health` → `"configured":true` 인가?
+1. `curl https://wagl-slack-bot.hahaysh.workers.dev/health` → `"configured":true` 인가?
 2. `npm run tail`에 요청이 찍히는가?
    - 아무것도 안 찍힘 → Slack Event Subscriptions의 Request URL이 Verify(초록 체크) 상태인지, 이벤트 구독이 켜져 있는지(Reinstall 포함)
    - `invalid_signature` → Signing Secret 재확인
@@ -276,7 +276,29 @@ npx wrangler secret put AZURE_OPENAI_API_KEY    # Azure OpenAI KEY 1
 
 > 미검증(배포 후 확인 필요): 실제 Slack 워크스페이스에서의 Request URL Verify·초대·답장, 실제 Azure OpenAI 키로의 호출, `wrangler secret put` 실행.
 
+### 실제 배포 결과 (2026-12-30 01:xx KST)
+
+| 항목 | 결과 |
+| --- | --- |
+| Worker 이름 | `wagl-slack-bot` (Cloudflare 계정 `hahaysh@gmail.com`, account `0591ccd305717ab7280db1ec1b8f3c54`) |
+| workers.dev 서브도메인 | `hahaysh` 신규 등록, `wagl-slack-bot`의 workers.dev 라우트 활성화 |
+| 배포 URL | `https://wagl-slack-bot.hahaysh.workers.dev` |
+| `/health` | `200` → `{"ok":true,"service":"wagl-slack-bot","version":"0.1.0","configured":true}` |
+| Worker vars (plain) | `AZURE_OPENAI_ENDPOINT=https://waglnet-openai.openai.azure.com`, `AZURE_OPENAI_DEPLOYMENT=model-router`, `AZURE_OPENAI_API_VERSION=2024-10-21`, `AI_MAX_TOKENS=1024`, `AI_TIMEOUT_MS=25000` |
+| Worker secrets | `SLACK_BOT_TOKEN`, `SLACK_SIGNING_SECRET`, `AZURE_OPENAI_API_KEY` 3종 등록(값은 기록하지 않음) |
+| Slack 앱 | `picklebot` — App ID `A0D0WCS5DNE`, 워크스페이스 `와글넷`(`T0D0QMG3TRB`), Bot user `U0D1QV52PGQ` / bot_id `B0D0F6X190F` |
+| Slack 설치 | Install to Workspace 완료(봇 스코프 6종, bot events `app_mention`·`message.im`) |
+| Request URL | `https://wagl-slack-bot.hahaysh.workers.dev/slack/events` → **Verified** (Event Subscriptions 저장 완료) |
+| App Home | Messages 탭 켜짐 + "Allow users to send Slash commands and messages from the messages tab" 켜짐, Always Show My Bot as Online 켜짐 |
+| 서명 검증 테스트 | 실제 `SLACK_SIGNING_SECRET`으로 서명한 `url_verification` → `200` + challenge 그대로 반환, 잘못된 서명 → `401 invalid_signature` |
+| Slack 토큰 확인 | `auth.test` → `ok:true`, team `와글넷`, user `picklebot` |
+| Azure OpenAI 호출 | `model-router`(api-version `2024-10-21`) 실제 호출 성공 — 응답 모델 `gpt-5.6-luna-2026-07-09` |
+| 남은 것 | 실제 사람 계정으로 DM/@멘션 1회 테스트(메시지 전송은 대표님 확인 후), 채널 초대 `/invite @picklebot` |
+
+- 배포는 Node가 없는 작업 환경이라 `esbuild` 번들 → Cloudflare Workers API(`PUT /accounts/{id}/workers/scripts/wagl-slack-bot`, `secrets`, `subdomain`)로 진행했습니다.
+
 ## 9. 변경 이력
 
 - **2026-12-30 v0.1.0** — 초기 골격 생성(로컬만). Slack Events API 서명 검증·challenge·재시도 무시·무한루프 방지·`waitUntil` 비동기 답장·Azure OpenAI Chat Completions(자동 파라미터 재시도·25초 타임아웃)·스레드 맥락·Manifest·5단계 README.
 - **2026-12-30 (이름 변경)** — Slack 봇 표시 이름을 **`@picklebot`**으로 확정 반영: Manifest `display_information.name`·`features.bot_user.display_name` = `picklebot`, README·시스템 프롬프트 자기소개를 `picklebot`으로 변경. 워커 이름 `wagl-slack-bot`·폴더 `forslack/`·`request_url`은 유지.
+- **2026-12-30 (배포·등록)** — Cloudflare Workers 배포(`wagl-slack-bot.hahaysh.workers.dev`), 시크릿 3종 등록, Slack 앱 `picklebot`(A0D0WCS5DNE) 생성·설치·Request URL Verified. `wrangler.toml`의 `AZURE_OPENAI_DEPLOYMENT` = `model-router`, `slack-app-manifest.json`의 `request_url`을 실제 배포 주소로 갱신.
